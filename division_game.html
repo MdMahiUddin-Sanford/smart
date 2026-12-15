@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Division Quest ➗</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Trebuchet MS","Comic Sans MS",system-ui,sans-serif;background:linear-gradient(160deg,#6a11cb,#2575fc 55%,#00c9a7);min-height:100vh;color:#2b2d42;overflow-x:hidden}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+h1{margin:6px 0;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);font-size:clamp(28px,6vw,48px);text-align:center}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.18);margin:10px 0}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;padding:10px 16px;font-weight:700;background:#ffd166;color:#2b2d42;box-shadow:0 4px 0 rgba(0,0,0,.2);transition:transform .08s}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+button.big{font-size:22px;padding:14px 26px;background:#ff6b6b;color:#fff}
+button.good{background:#06d6a0;color:#fff}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#fff;font-weight:700;flex-wrap:wrap}
+.pill{background:rgba(255,255,255,.22);border-radius:20px;padding:6px 12px}
+.hero{text-align:center}
+.mascot{font-size:72px;display:inline-block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(4deg)}}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lv{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;background:#fff;border:3px solid var(--c);text-align:center;min-height:150px}
+.lv .n{background:var(--c);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;font-size:15px}
+.lv .ic{font-size:36px}
+.lv .nm{font-size:14px}
+.lv .st{color:#f4a300;letter-spacing:2px;font-size:18px}
+.lv .tp{font-size:10px;font-weight:400;color:#6c757d}
+.lv.lock{filter:grayscale(1);opacity:.55;cursor:not-allowed}
+.bar{height:12px;background:rgba(255,255,255,.35);border-radius:8px;overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:#ffd166;width:0;transition:width .3s}
+#tbar i{background:#06d6a0;transition:width .1s linear}
+.chip{display:inline-block;background:#e9ecff;border-radius:14px;padding:4px 10px;font-size:14px;font-weight:700;color:#4361ee}
+.q{text-align:center}
+.eq{font-size:clamp(40px,11vw,76px);font-weight:900;color:#4361ee;margin:6px 0}
+.story{font-size:clamp(18px,4vw,26px);margin:8px 0;line-height:1.4}
+.pile{font-size:26px;line-height:1.3;background:#fff8e1;border-radius:16px;padding:8px;margin:6px 0;word-break:break-all}
+.friends{font-size:34px;margin:4px 0}
+.ask{font-size:20px;font-weight:700;margin:8px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.opts button{font-size:clamp(22px,5vw,34px);padding:16px;background:#4cc9f0;color:#fff}
+.opts button.ok{background:#06d6a0}.opts button.bad{background:#ef476f}
+.ans{display:flex;justify-content:center;gap:12px;align-items:center;margin:8px 0;font-size:22px;flex-wrap:wrap}
+.box{min-width:86px;height:64px;border:4px dashed #adb5bd;border-radius:14px;font-size:38px;font-weight:900;display:flex;align-items:center;justify-content:center;background:#f8f9fa;cursor:pointer;padding:0 8px}
+.box.on{border-color:#4361ee;background:#edf0ff}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:10px auto}
+.pad button{font-size:26px;padding:12px;background:#e9ecef}
+.pad .go{background:#06d6a0;color:#fff}
+.fb{margin-top:10px;padding:12px;border-radius:16px;font-size:18px;text-align:center}
+.fb.ok{background:#d8f8ec}.fb.no{background:#ffe3ea}
+.grp{display:inline-block;margin:4px;padding:4px 8px;border:2px dashed #4361ee;border-radius:12px;background:#fff;font-size:20px;vertical-align:top}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fall{position:fixed;top:-40px;font-size:30px;pointer-events:none;animation:fl linear forwards;z-index:9}
+@keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+.stars{font-size:54px;color:#f4a300;letter-spacing:6px}
+.hidden{display:none!important}
+.small{font-size:13px;color:#fff;text-align:center;margin-top:8px}
+label{color:#fff;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>➗ Division Quest 🦊</h1>
+
+  <div id="home">
+    <div class="top"><a href="Mahtab.html" style="text-decoration:none"><button>⬅ Mahtab</button></a><span class="pill">⭐ Stars: <span id="tStars">0</span></span><span class="pill">🏅 Score: <span id="tScore">0</span></span>
+      <button id="snd">🔊 Sound on</button></div>
+    <div class="card hero">
+      <div class="mascot">🦊</div>
+      <div style="font-size:20px;margin:6px 0"><b>Hi! I'm Divi the Fox.</b><br>Share, split and solve your way through 20 levels. Every game has brand new questions!</div>
+      <button class="big" id="playNext">▶ Play next level</button>
+      <button class="big" id="surprise" style="background:#7b2cbf">🎲 Surprise round</button>
+    </div>
+    <div class="card"><b>Choose a level</b> <span style="color:#6c757d;font-size:13px">(score 7 out of 10 to unlock the next one)</span>
+      <div class="map" id="map" style="margin-top:10px"></div></div>
+    <div class="small"><label><input type="checkbox" id="unlock"> 🔓 Unlock all levels (for parents/teachers)</label> &nbsp; <button id="reset" style="padding:4px 10px;font-size:12px">Reset progress</button></div>
+  </div>
+
+  <div id="game" class="hidden">
+    <div class="top"><button id="quit">⬅ Map</button><span class="pill" id="gLevel"></span><span class="pill">🏅 <span id="gScore">0</span></span><span class="pill">🔥 <span id="gStreak">0</span></span></div>
+    <div class="bar"><i id="pbar"></i></div>
+    <div class="bar" id="tbar"><i></i></div>
+    <div class="card q">
+      <div class="top" style="color:#2b2d42"><span class="chip" id="gType"></span><span id="gNum" style="color:#6c757d"></span></div>
+      <div id="qbody"></div>
+      <div id="optsArea"></div>
+      <div id="inputArea" class="hidden">
+        <div class="ans" id="ansRow"></div>
+        <div class="pad" id="pad"></div>
+      </div>
+      <div style="margin-top:8px"><button id="hintBtn">💡 Hint (-5 pts)</button></div>
+      <div id="hint" class="fb hidden" style="background:#fff3bf"></div>
+      <div id="fb"></div>
+    </div>
+  </div>
+
+  <div id="result" class="hidden">
+    <div class="card hero">
+      <div class="mascot" id="rMascot">🎉</div>
+      <h2 id="rTitle" style="margin:4px 0"></h2>
+      <div class="stars" id="rStars"></div>
+      <div style="font-size:22px;margin:6px 0" id="rText"></div>
+      <button class="big" id="rRetry">🔁 Try again</button>
+      <button class="big good" id="rNext">Next level ➜</button>
+      <button class="big" id="rMap" style="background:#4361ee">🗺 Map</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const TYPES={share:'🍽 Sharing',basic:'⚡ Quick fact',missing:'❓ Missing number',fact:'🔗 Fact family',word:'📖 Story problem',tf:'✅ True or False',which:'🎯 Which equals?',rem:'🍕 Remainders'};
+const ALL=['basic','missing','fact','word','tf','which','rem','share'];
+const LEVELS=[
+ {name:'Sharing Starters',icon:'🍪',c:'#ef476f',d:[1,2],q:[1,6],types:['share','basic']},
+ {name:'Three Friends',icon:'🧸',c:'#f78c6b',d:[2,3],q:[1,7],types:['share','basic','tf']},
+ {name:'Fabulous Fours',icon:'🚗',c:'#ffa62b',d:[2,4],q:[2,8],types:['share','basic','which']},
+ {name:'High Five',icon:'🖐',c:'#e9b800',d:[2,5],q:[2,10],types:['basic','missing','share']},
+ {name:'Sixes & Sevens',icon:'🎲',c:'#8ac926',d:[6,7],q:[2,9],types:['basic','fact','word']},
+ {name:'Eights & Nines',icon:'🐙',c:'#2bb673',d:[8,9],q:[2,9],types:['basic','missing','tf','word']},
+ {name:'Speedy Fox',icon:'🦊',c:'#06b6a4',d:[2,9],q:[2,10],types:['basic','missing','which','tf'],time:15},
+ {name:'Tens to Twelves',icon:'🚀',c:'#1ea5d8',d:[10,12],q:[2,10],types:['basic','fact','word','missing']},
+ {name:'Table Master',icon:'🏆',c:'#3a86ff',d:[2,12],q:[2,12],types:['basic','missing','fact','tf','which','word'],time:12},
+ {name:'Leftover Land',icon:'🍕',c:'#5e60ce',d:[2,5],q:[1,8],rem:1,types:['rem','share','word']},
+ {name:'Remainder Rangers',icon:'🛡',c:'#7b2cbf',d:[2,9],q:[2,9],rem:1,types:['rem','word','tf']},
+ {name:'Double-Digit Dive',icon:'🐬',c:'#9d4edd',d:[2,5],q:[10,20],types:['basic','missing','word']},
+ {name:'Big Bites',icon:'🦖',c:'#c9184a',d:[2,9],q:[10,15],types:['basic','word','which','tf']},
+ {name:'Big Leftovers',icon:'🍩',c:'#e5383b',d:[2,9],q:[5,19],rem:1,types:['rem','word']},
+ {name:'Triple Trouble',icon:'🏰',c:'#d35400',d:[2,5],q:[20,150],types:['basic','missing','word']},
+ {name:'Castle Giants',icon:'🐉',c:'#b5651d',d:[2,9],q:[20,110],types:['basic','word','tf']},
+ {name:'Giant Leftovers',icon:'🌋',c:'#8d6e63',d:[2,9],q:[20,110],rem:1,types:['rem','word']},
+ {name:'Zero Zone',icon:'🪐',c:'#2a9d8f',d:[2,9],q:[2,9],scale:[10,100],types:['basic','missing','word']},
+ {name:'Lightning Mix',icon:'⚡',c:'#ff006e',d:[2,12],q:[2,15],rem:1,types:ALL,time:18},
+ {name:'Division Champion',icon:'👑',c:'#ffb703',d:[2,12],q:[2,60],rem:1,types:ALL,time:20}
+];
+LEVELS.forEach(l=>l.tl=[...new Set(l.types)].map(t=>TYPES[t].replace(/^\S+\s/,'')).join(' • '));
+
+const ITEMS=[
+ {n:'cookies',e:'🍪',c:'box'},{n:'stickers',e:'⭐',c:'sheet'},{n:'apples',e:'🍎',c:'basket'},{n:'balloons',e:'🎈',c:'bunch'},
+ {n:'pencils',e:'✏️',c:'pack'},{n:'marbles',e:'🔮',c:'bag'},{n:'flowers',e:'🌸',c:'vase'},{n:'candies',e:'🍬',c:'jar'},
+ {n:'books',e:'📚',c:'shelf'},{n:'cupcakes',e:'🧁',c:'tray'}];
+const FACES=['🐱','🐶','🐰','🐼','🦁','🐸','🐵','🐯','🐨','🐷','🦊','🐮'];
+const PRAISE=['Awesome!','Super!','Brilliant!','You rock!','Fantastic!','Great job!','Well done!','Wow!'];
+
+/* ---------- save ---------- */
+let S=Object.assign({stars:[],best:[],total:0,unlock:false,sound:true},JSON.parse(localStorage.divQuest||'{}'));
+const save=()=>localStorage.divQuest=JSON.stringify(S);
+const isOpen=i=>S.unlock||i===0||(S.stars[i-1]||0)>0;
+
+/* ---------- sound ---------- */
+let AC=null;
+function beep(f,d,t,v){if(!S.sound)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=v||.15;o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}}
+const sOk=()=>{beep(660,.12);setTimeout(()=>beep(880,.18),110)};
+const sNo=()=>{beep(220,.25,'sawtooth',.1)};
+const sWin=()=>[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*140));
+function confetti(n,list){for(let i=0;i<n;i++){const s=document.createElement('div');s.className='fall';s.textContent=pick(list||['🎉','⭐','✨','🎈','🍬']);s.style.left=R(0,95)+'vw';s.style.animationDuration=(1.8+Math.random()*2)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),4200)}}
+
+/* ---------- question generation ---------- */
+function expl(N,d,q,r){return r?`${d} × ${q} = ${d*q}, and ${N} − ${d*q} = ${r} left over. So ${N} ÷ ${d} = ${q} remainder ${r}.`:`${d} × ${q} = ${N}, so ${N} ÷ ${d} = ${q}.`}
+function numOpts(ans,cands){const s=new Set([ans]);cands.forEach(c=>{if(c>=0&&c!==ans&&s.size<4)s.add(c)});let k=1;while(s.size<4){if(ans+k>=0)s.add(ans+k);if(s.size<4&&ans-k>=0)s.add(ans-k);k++}return shuf([...s].map(String))}
+function groupsHTML(it,d,q,r){const one=q<=12?it.e.repeat(q):`${it.e} × ${q}`;let h='';for(let i=0;i<d;i++)h+=`<span class="grp">${FACES[i]}<br>${one}</span>`;if(r)h+=`<span class="grp" style="border-color:#ef476f">Left over<br>${it.e.repeat(r)}</span>`;return h}
+const wide=L=>L.scale||L.q[1]>12;
+
+function gen(L){
+  const t=pick(L.types);
+  let d=R(L.d[0],L.d[1]),q=R(L.q[0],L.q[1]);
+  if(L.scale)q*=pick(L.scale);
+  const rm=!!L.rem&&(t==='rem'||t==='share'||(t==='word'&&Math.random()<.7));
+  if(t==='share'){const cap=Math.max(1,Math.floor(40/d));q=Math.min(q,cap)}
+  let r=rm&&d>1?R(1,d-1):0;
+  const N=d*q+r,it=pick(ITEMS);
+  const base={t,exp:expl(N,d,q,r),key:t+N+'/'+d};
+  const mc=(html,ans,cands,hint)=>Object.assign(base,{kind:'mc',html,ans:String(ans),opts:numOpts(ans,cands),hint});
+  const num=(html,ans,hint)=>Object.assign(base,{kind:'num',html,ans,hint});
+  const rem=(html)=>Object.assign(base,{kind:'rem',html,ans:[q,r],hint:`Find the biggest ${d} × ? that fits inside ${N}. What is left over is the remainder.`});
+  const near=[q+1,q-1,q+2,q-2,d,Math.floor(N/(d+1)),q+10];
+  const askNum=()=>wide(L)||Math.random()<.4;
+
+  if(t==='share'){
+    base.vis=groupsHTML(it,d,q,r);
+    const html=`<div class="story">Share these <b>${N} ${it.n}</b> equally among <b>${d}</b> friend${d>1?'s':''}!</div><div class="pile">${it.e.repeat(N)}</div><div class="friends">${FACES.slice(0,d).join(' ')}</div><div class="ask">How many does each friend get?${r?' How many are left over?':''}</div>`;
+    if(r)return rem(html);
+    return askNum()?num(html,q,`Count the ${it.n} and split them into ${d} equal groups.`):mc(html,q,near,`Count the ${it.n} and split them into ${d} equal groups.`);
+  }
+  if(t==='rem')return rem(`<div class="eq">${N} ÷ ${d} = ?</div><div class="ask">Write the answer and the remainder (R).</div>`);
+  if(t==='basic'){
+    const html=`<div class="eq">${N} ÷ ${d} = ?</div>`;
+    return askNum()?num(html,q,`Think: ${d} × ? = ${N}`):mc(html,q,near,`Think: ${d} × ? = ${N}`);
+  }
+  if(t==='missing'){
+    if(Math.random()<.5)return num(`<div class="eq">? × ${d} = ${N}</div><div class="ask">What number goes in the ?</div>`,q,`Divide: ${N} ÷ ${d}`);
+    return num(`<div class="eq">${N} ÷ ? = ${q}</div><div class="ask">What number goes in the ?</div>`,d,`Think: ${q} × ? = ${N}`);
+  }
+  if(t==='fact'){
+    const right=`${q} × ${d} = ${N}`;
+    const o=shuf([right,`${q} × ${d} = ${N+d}`,`${q+1} × ${d} = ${N}`,`${q} + ${d} = ${N}`]);
+    return Object.assign(base,{kind:'mc',html:`<div class="eq">${N} ÷ ${d}</div><div class="ask">Which multiplication fact helps you solve it?</div>`,ans:right,opts:o,hint:'Division undoes multiplication. Which product equals the big number?'});
+  }
+  if(t==='tf'){
+    const ok=Math.random()<.5,shown=ok?q:Math.max(0,q+pick([-2,-1,1,2,10]));
+    const fixed=shown===q?ok:false;
+    return Object.assign(base,{kind:'mc',html:`<div class="eq">${N} ÷ ${d} = ${shown}</div><div class="ask">True or false?</div>`,ans:fixed?'True ✔':'False ✘',opts:['True ✔','False ✘'],hint:`Check it with multiplication: ${shown} × ${d} = ${shown*d}`,exp:fixed?base.exp:`${N} ÷ ${d} is really ${q}, not ${shown}. ${base.exp}`});
+  }
+  if(t==='which'){
+    const v=Math.max(2,q),exprs=new Set();
+    const mk=val=>{const y=R(2,9);return `${val*y} ÷ ${y}`};
+    const right=mk(v);exprs.add(right);
+    [v+1,v-1,v+2,v-2,v+3].forEach(x=>{if(x>=1&&exprs.size<4)exprs.add(mk(x))});
+    return Object.assign(base,{kind:'mc',html:`<div class="eq" style="font-size:clamp(30px,8vw,52px)">Which one equals ${v}?</div>`,ans:right,opts:shuf([...exprs]),hint:'Work out each division in your head.',exp:`${right.split(' ÷ ')[0]} ÷ ${right.split(' ÷ ')[1]} = ${v}`,key:'w'+right});
+  }
+  /* word */
+  const tmpl=[
+    {ex:`${N} ${it.n} are shared equally among ${d} friends. How many ${it.n} does each friend get?`,rm:`${N} ${it.n} are shared equally among ${d} friends. How many does each friend get, and how many are left over?`},
+    {ex:`There are ${N} ${it.n}. They are packed ${d} to a ${it.c}. How many ${it.c}s are needed?`,rm:`There are ${N} ${it.n}. They are packed ${d} to a ${it.c}. How many full ${it.c}s can be made, and how many ${it.n} are left over?`},
+    {ex:`A teacher has ${N} ${it.n}. Each student gets ${d}. How many students get some?`,rm:`A teacher has ${N} ${it.n}. Each student gets ${d}. How many students get a full share, and how many ${it.n} are left?`},
+    {ex:`${N} ${it.n} are put into ${d} equal rows. How many ${it.n} are in each row?`,rm:`${N} ${it.n} are put into rows of ${d}. How many full rows, and how many ${it.n} are left?`}
+  ];
+  const tp=pick(tmpl),html=`<div class="ic" style="font-size:54px">${it.e}</div><div class="story">${r?tp.rm:tp.ex}</div>`;
+  base.key='s'+N+it.n+d;
+  if(r)return rem(html);
+  return askNum()?num(html,q,`Write a division: ${N} ÷ ${d}`):mc(html,q,near,`Write a division: ${N} ÷ ${d}`);
+}
+
+/* ---------- game flow ---------- */
+let G=null,cur=null,locked=false,timerId=null,tleft=0,fields=[],act=0;
+const TOTAL=10;
+
+function showScreen(id){['home','game','result'].forEach(s=>$(s).classList.toggle('hidden',s!==id));window.scrollTo(0,0)}
+
+function drawMap(){
+  let st=0;S.stars.forEach(x=>st+=x||0);
+  $('tStars').textContent=st;$('tScore').textContent=S.total;
+  $('snd').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';
+  $('unlock').checked=S.unlock;
+  $('map').innerHTML=LEVELS.map((l,i)=>{const s=S.stars[i]||0,open=isOpen(i);
+    return `<button class="lv ${open?'':'lock'}" style="--c:${l.c}" data-i="${i}"><span class="n">${i+1}</span><span class="ic">${open?l.icon:'🔒'}</span><span class="nm">${l.name}</span><span class="st">${'★'.repeat(s)}${'☆'.repeat(3-s)}</span><span class="tp">${l.tl}${l.time?' • ⏱ '+l.time+'s':''}</span></button>`}).join('');
+  $('map').querySelectorAll('.lv').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(isOpen(i))start(i);else{b.classList.add('shake');sNo();setTimeout(()=>b.classList.remove('shake'),400)}});
+}
+
+function start(i,surprise){
+  const L=surprise?Object.assign({},LEVELS[R(0,Math.max(0,Math.min(LEVELS.length-1,firstLocked())))],{}):LEVELS[i];
+  G={i,L,surprise:!!surprise,n:0,ok:0,score:0,streak:0,seen:new Set()};
+  showScreen('game');
+  $('gLevel').textContent=surprise?'🎲 Surprise round':`Level ${i+1}: ${L.name} ${L.icon}`;
+  next();
+}
+function firstLocked(){let i=0;while(i<LEVELS.length-1&&isOpen(i+1))i++;return i}
+
+function next(){
+  if(G.n>=TOTAL)return finish();
+  let q,tries=0;
+  do{q=gen(G.L)}while(G.seen.has(q.key)&&++tries<30);
+  G.seen.add(q.key);cur=q;locked=false;G.hint=false;
+  $('gNum').textContent=`Question ${G.n+1} of ${TOTAL}`;
+  $('pbar').style.width=(G.n/TOTAL*100)+'%';
+  $('gScore').textContent=G.score;$('gStreak').textContent=G.streak;
+  $('gType').textContent=TYPES[q.t];
+  $('qbody').innerHTML=q.html;
+  $('fb').innerHTML='';$('hint').classList.add('hidden');$('hintBtn').classList.remove('hidden');
+  const oa=$('optsArea'),ia=$('inputArea');
+  if(q.kind==='mc'){
+    ia.classList.add('hidden');
+    oa.innerHTML=`<div class="opts">${q.opts.map(o=>`<button>${o}</button>`).join('')}</div>`;
+    oa.querySelectorAll('button').forEach(b=>b.onclick=()=>answer(b.textContent,b));
+  }else{
+    oa.innerHTML='';ia.classList.remove('hidden');
+    fields=q.kind==='rem'?['','']:[''];act=0;drawInput();
+  }
+  startTimer();
+}
+
+function drawInput(){
+  const row=$('ansRow');
+  row.innerHTML=cur.kind==='rem'
+    ?`<div><small>Answer</small><div class="box ${act===0?'on':''}" data-f="0">${fields[0]||'&nbsp;'}</div></div><b>R</b><div><small>Remainder</small><div class="box ${act===1?'on':''}" data-f="1">${fields[1]||'&nbsp;'}</div></div>`
+    :`<div class="box on" data-f="0">${fields[0]||'&nbsp;'}</div>`;
+  row.querySelectorAll('.box').forEach(b=>b.onclick=()=>{act=+b.dataset.f;drawInput()});
+  const keys=['1','2','3','4','5','6','7','8','9','⌫','0','OK'];
+  $('pad').innerHTML=keys.map(k=>`<button class="${k==='OK'?'go':''}" data-k="${k}">${k==='OK'?'✔ Check':k}</button>`).join('');
+  $('pad').querySelectorAll('button').forEach(b=>b.onclick=()=>key(b.dataset.k));
+}
+function key(k){
+  if(locked||cur.kind==='mc')return;
+  if(k==='OK'||k==='Enter')return submitInput();
+  if(k==='⌫'||k==='Backspace')fields[act]=fields[act].slice(0,-1);
+  else if(/^\d$/.test(k)&&fields[act].length<5)fields[act]+=k;
+  drawInput();
+}
+function submitInput(){
+  if(fields.some(f=>f==='')){$('ansRow').classList.add('shake');setTimeout(()=>$('ansRow').classList.remove('shake'),400);return}
+  answer(fields.map(Number));
+}
+
+function startTimer(){
+  clearInterval(timerId);
+  const L=G.L;
+  $('tbar').classList.toggle('hidden',!L.time);
+  if(!L.time)return;
+  tleft=L.time*1000;$('tbar').firstElementChild.style.width='100%';
+  timerId=setInterval(()=>{tleft-=100;$('tbar').firstElementChild.style.width=Math.max(0,tleft/(L.time*10))+'%';if(tleft<=0){clearInterval(timerId);answer(null)}},100);
+}
+
+function answer(val,btn){
+  if(locked)return;locked=true;clearInterval(timerId);
+  let ok=false;
+  if(val!==null){
+    if(cur.kind==='rem')ok=val[0]===cur.ans[0]&&val[1]===cur.ans[1];
+    else if(cur.kind==='num')ok=val[0]===cur.ans;
+    else ok=val===cur.ans;
+  }
+  G.n++;
+  if(cur.kind==='mc')$('optsArea').querySelectorAll('button').forEach(b=>{b.disabled=true;if(b.textContent===cur.ans)b.classList.add('ok');else if(b===btn)b.classList.add('bad')});
+  else $('inputArea').classList.add('hidden');
+  let pts=0;
+  if(ok){G.ok++;G.streak++;pts=(G.hint?5:10)+Math.min(G.streak,5)*2+(G.L.time?Math.round(tleft/1000):0);G.score+=pts;sOk();confetti(10)}
+  else{G.streak=0;sNo()}
+  $('gScore').textContent=G.score;$('gStreak').textContent=G.streak;
+  $('pbar').style.width=(G.n/TOTAL*100)+'%';
+  const ansTxt=cur.kind==='rem'?`${cur.ans[0]} R ${cur.ans[1]}`:cur.ans;
+  $('fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div style="font-size:26px;font-weight:800">${ok?'✅ '+pick(PRAISE)+' +'+pts:(val===null?'⏰ Time is up!':'❌ Not quite')}</div>
+    ${ok?'':`<div>The answer is <b>${ansTxt}</b></div>`}<div style="margin-top:4px">${cur.exp}</div>${cur.vis?`<div style="margin-top:6px">${cur.vis}</div>`:''}
+    <div style="margin-top:10px"><button class="good" id="nx">${G.n>=TOTAL?'See my results 🏁':'Next ➜'}</button></div></div>`;
+  $('nx').onclick=next;$('nx').focus();
+  $('hintBtn').classList.add('hidden');
+}
+
+$('hintBtn').onclick=()=>{if(locked)return;G.hint=true;$('hint').textContent='💡 '+cur.hint;$('hint').classList.remove('hidden')};
+
+function finish(){
+  clearInterval(timerId);
+  const pass=G.ok>=7,stars=G.ok>=10?3:G.ok>=9?2:G.ok>=7?1:0;
+  S.total+=G.score;
+  if(!G.surprise){S.stars[G.i]=Math.max(S.stars[G.i]||0,stars);S.best[G.i]=Math.max(S.best[G.i]||0,G.score)}
+  save();
+  showScreen('result');
+  $('rMascot').textContent=pass?(stars===3?'🏆':'🎉'):'🦊';
+  $('rTitle').textContent=pass?(stars===3?'PERFECT! Division Superstar!':'Level complete!'):'So close! Let\'s try again!';
+  $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(3-stars);
+  $('rText').innerHTML=`You got <b>${G.ok}</b> out of ${TOTAL} right<br>Score: <b>${G.score}</b>${pass?'':'<br><small>You need 7 correct to pass.</small>'}`;
+  const hasNext=!G.surprise&&G.i<LEVELS.length-1&&pass;
+  $('rNext').classList.toggle('hidden',!hasNext);
+  if(pass){sWin();confetti(40)}else sNo();
+}
+
+/* ---------- buttons ---------- */
+$('playNext').onclick=()=>{let i=0;while(i<LEVELS.length-1&&(S.stars[i]||0)>0)i++;start(i)};
+$('surprise').onclick=()=>start(0,true);
+$('quit').onclick=()=>{clearInterval(timerId);drawMap();showScreen('home')};
+$('rMap').onclick=()=>{drawMap();showScreen('home')};
+$('rRetry').onclick=()=>G.surprise?start(0,true):start(G.i);
+$('rNext').onclick=()=>start(G.i+1);
+$('snd').onclick=()=>{S.sound=!S.sound;save();drawMap()};
+$('unlock').onchange=e=>{S.unlock=e.target.checked;save();drawMap()};
+$('reset').onclick=()=>{if(confirm('Erase all stars and scores?')){S.stars=[];S.best=[];S.total=0;save();drawMap()}};
+document.addEventListener('keydown',e=>{
+  if($('game').classList.contains('hidden'))return;
+  if(locked){if(e.key==='Enter'){const n=$('nx');if(n)n.click()}return}
+  if(cur&&cur.kind!=='mc'){
+    if(e.key==='Tab'||e.key===' '||e.key.toLowerCase()==='r'){if(cur.kind==='rem'){e.preventDefault();act=1-act;drawInput()}return}
+    if(/^\d$/.test(e.key)||e.key==='Backspace'||e.key==='Enter')key(e.key);
+  }
+});
+drawMap();
+</script>
+</body>
+</html>

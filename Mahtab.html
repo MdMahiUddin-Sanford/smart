@@ -247,7 +247,7 @@ function buildOps(){
 function chooseOp(k){
   op=k;const O=OPS[k];
   $("optitle").textContent=O.icon+" "+O.name;
-  $("lvls").innerHTML=O.levels.map((l,i)=>`<button class="lvl" style="background:${LV[i].color}" onclick="startGame(${i})">${LV[i].icon} ${LV[i].name}<small>${l.desc} · ${l.time}s</small></button>`).join("");
+  $("lvls").innerHTML=O.levels.map((l,i)=>`<button class="lvl" style="background:${LV[i].color}" onclick="startGame(${i})">${LV[i].icon} ${LV[i].name}<small>  ${l.desc} · ${l.time}s</small></button>`).join("")+(k==='div'?`<a class="lvl" style="background:#ff006e" href="division_game.html"><span>🦊</span>Division Quest<small>20-level adventure game</small></a>`:"");
   show('levels');
 }
 function startGame(i){
